@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flower Learner</title>
+    <title>Flower Learner</title> <!-- tab name -->
+    <link rel = "icon" type = "image/png" href = "flowerLogo.png"> <!-- logo on tab -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -15,10 +16,40 @@
         h1 {
             color: #8e24aa;
         }
+
+        /* setts buttons next to each other */
+        .button-container { 
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin: 30px;
+        }
+
+        /* formatting/size/color for each button */
+        .btn {
+            display: inline-block;
+            background-color: #8e24aa;
+            color: white;
+            text-decoration: none;
+            padding: 20px 20px;
+            font-size: 18x;
+            font-weight: bold;
+            border-radius: 16px;
+            transition: background 0.2s;
+        }
+
+        /*changes button color when mouse is over it*/
+        .btn:hover{
+            background-color: #6a1b9a;
+        }
     </style>
 </head>
 <body>
     <h1>Welcome to Flower Learner! 🌸</h1>
-    <p>This is where my website code begins.</p>
+    <p>Start learning flowers today!</p>
+    <div class = "button-container">
+        <a href = "study" class = "btn"> Study Flowers </a>
+        <a href = "flowerIndex" class = "btn"> Flower Index </a>
+    </div>
 </body>
 </html>
