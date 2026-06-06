@@ -16,9 +16,135 @@
         h1 {
             color: #8e24aa;
         }
+
+        /* for the key at top of flower index */
+        .key-container {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid black;
+            padding: 15px 25px;
+            background-color: #f9f0ff;
+            border-radius: 4px;
+        }
+
+        .key-item {
+            display: flex;
+            align-items: center;
+            color: #8e24aa;
+            font-weight: bold;
+        }
+
+        .key-item:not(:last-child) {
+            margin-right: 25px;
+        }
+
+        /* square colors in key */
+        .color-box {
+            width: 15px;
+            height: 15px;
+            border: 1px solid black;
+            margin-right: 8px;
+        }
+
+        /* square colors in key */
+        .native { background-color: #a7ff85;}
+        .non-native { background-color: #85fffb;}
+        .invasive { background-color: #ff8178;}
+        
+        /* for flower images + names */
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            max-width: 800px;
+            width: 85%;
+            margin: 50px auto;
+            gap: 15px;
+        }
+
+        .flower-item {
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.15);
+            aspect-ratio: 1/1; /* makes all items same size */
+            display:flex; /* centers text */
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            font-size: 1rem;
+            word-break: break-word;
+            box-sizing: border-box;
+        }
+
+        .flower-item img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .flower-item span{
+            width: 100%;
+        }
     </style>
 </head>
 <body>
-    <h1>Study Flowers</h1>
+    <h1>Flowers</h1>
+    <div class = "key-container">
+        <div class = "key-item">
+            <div class="color-box native"></div>
+            <span>native</span>
+        </div>
+        <div class = "key-item">
+            <div class = "color-box non-native"></div>
+            <span>non native</span>
+        </div>
+        <div class = "key-item">
+            <div class = "color-box invasive"></div>
+            <span>invasive</span>
+        </div>
+    </div>
+
+    <div class = "flower-grid" id = "flowerGrid">
+        <div class = "flower-item native">
+            <span>Yarrow</span>
+            <img src = "yarrow.jpg" alt = "Yarrow">
+            
+        </div>
+        <div class = "flower-item native">Black-eyed Susan</div>
+        <div class = "flower-item native">Coneflower</div>
+        <div class = "flower-item native">Milkweed</div>
+        <div class = "flower-item native">Wild Bergamot</div>
+    </div>
+
+    <script> //sorts grid alphabetically
+        document.addEventListener("DOMContentLoaded", function() {
+            const grid = document.getElementById("flowerGrid");
+            const items = Array.from(grid.getElementsByClassName("flower-item"));
+
+            /* sorts items alphabetically */
+            items.sort((a,b) => a.textContent.localeCompare(b.textContent));
+            items.forEach(item => grid.appendChild(item));
+
+            /* shrinks font until it's small enough to fit */
+            function adjustFontSizes(){
+
+                items.forEach(item => {
+                    item.style.fontSize = "1rem";
+                    let currentFontSize = parseFloat(window.getComputedStyle(item).fontSize);
+                    while(item.scrollHeight > item.clientHeight && currentFontSize > 8){
+                        currentFontSize -= 0.5;
+                        item.style.fontSize = currentFontSize + "px";
+                    }
+                })
+            }
+            adjustFontSizes();
+            window.addEventListener('resize',adjustFontSizes);
+            
+        })
+    </script>
 </body>
 </html>
