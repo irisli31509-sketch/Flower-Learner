@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flower Index</title> <!-- tab name -->
-    <link rel = "icon" type = "image/png" href = "flowerIndex.png"> <!-- logo on tab -->
+    <link rel = "icon" type = "image/png" href = "../images/flowerIndex.png"> <!-- logo on tab -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -15,6 +15,19 @@
         }
         h1 {
             color: #8e24aa;
+        }
+
+        .home-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            transition: transform 0.2s;
+        }
+
+        .home-btn img{
+            width: 32px;
+            height: auto;
+            display: block;
         }
 
         /* for the key at top of flower index */
@@ -92,6 +105,9 @@
     </style>
 </head>
 <body>
+    <a href = "../index.html" class="home-btn" title="Go to Home">
+        <img src="../images/homeIcon.png" alt="Home">
+    </a>
     <h1>Flowers</h1>
     <div class = "key-container">
         <div class = "key-item">
@@ -111,13 +127,24 @@
     <div class = "flower-grid" id = "flowerGrid">
         <div class = "flower-item native">
             <span>Yarrow</span>
-            <img src = "yarrow.jpg" alt = "Yarrow">
-            
+            <img src = "../images/flowers/yarrow.jpg" alt = "Yarrow">
         </div>
-        <div class = "flower-item native">Black-eyed Susan</div>
-        <div class = "flower-item native">Coneflower</div>
-        <div class = "flower-item native">Milkweed</div>
-        <div class = "flower-item native">Wild Bergamot</div>
+        <div class = "flower-item native">
+            <span>Black-eyed Susan</span>
+            <img src = "../images/flowers/Black-eyed Susan.jpg" alt = "Black-eyed Susan">
+        </div>
+        <div class = "flower-item native">
+            <span>Coneflower</span>
+            <img src = "../images/flowers/Coneflower.jpg" alt = "Coneflower">
+        </div>
+        <div class = "flower-item native">
+            <span>Milkweed</span>
+            <img src = "../images/flowers/milkweed.jpg" alt = "Milkweed">
+        </div>
+        <div class = "flower-item native">
+            <span>Wild Bergamot</span>
+            <img src = "../images/flowers/wild bergamot.jpg" alt = "Wild Bergamot">
+        </div>
     </div>
 
     <script> //sorts grid alphabetically
@@ -126,7 +153,11 @@
             const items = Array.from(grid.getElementsByClassName("flower-item"));
 
             /* sorts items alphabetically */
-            items.sort((a,b) => a.textContent.localeCompare(b.textContent));
+            items.sort((a, b) => {
+                const nameA = a.querySelector('span').textContent.trim();
+                const nameB = b.querySelector('span').textContent.trim();
+                return nameA.localeCompare(nameB);
+            });
             items.forEach(item => grid.appendChild(item));
 
             /* shrinks font until it's small enough to fit */

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Study Flowers </title> <!-- tab name -->
-    <link rel = "icon" type = "image/png" href = "flashcard.png"> <!-- logo on tab -->
+    <link rel = "icon" type = "image/png" href = "../images/flashcard.png"> <!-- logo on tab -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -16,9 +16,25 @@
         h1 {
             color: #8e24aa;
         }
+
+        .home-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            transition: transform 0.2s;
+        }
+
+        .home-btn img{
+            width: 32px;
+            height: auto;
+            display: block;
+        }
     </style>
 </head>
 <body>
+    <a href = "../index.html" class="home-btn" title="Go to Home">
+        <img src="../images/homeIcon.png" alt="Home">
+    </a>
     <h1>Study Flowers</h1>
 </body>
 </html>
